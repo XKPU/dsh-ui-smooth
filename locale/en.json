@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "UI Smoothness",
-    "description": "Keeps the UI smooth: moves other plugins idle animations off per-frame layout, recycles old transcript turns, unloads history by window to free memory, and allows turning off background throttling."
+    "description": "Keeps the UI smooth: moves other plugins idle animations off per-frame layout, recycles old transcript turns, unloads history by window to free memory."
   }
 }
