@@ -89,14 +89,6 @@ function SettingsSection() {
 
 		h(Group, { title: '前台与后台' }, [
 			h(Card, {
-				title: '后台节流',
-				hint: '当关闭后 DSH 不是前台窗口时仍然保持界面照常推进，这样的好处是可以在切换回前台窗口时不用一次性加载积压的内容，保证观感流畅。',
-				control: h(Switch, {
-					checked: state.backgroundThrottle,
-					onChange: (checked) => patch({ backgroundThrottle: checked })
-				})
-			}),
-			h(Card, {
 				title: '切回前台滚动到最新',
 				hint: '切出前停在对话最底部时，切回前台后自动滚动到最新内容；切出前正在翻看历史时保持原位置不动。',
 				control: toggle('follow')

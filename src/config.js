@@ -16,7 +16,6 @@ const VERSION = '0.1.2'
 
 const DEFAULTS = {
 	animations: true,
-	backgroundThrottle: true,
 	duringStream: true,
 	follow: true,
 	skip: { enabled: true, turns: 3, minutes: 5 },
@@ -51,7 +50,6 @@ function cloneConfig(source) {
 	const base = source !== null && typeof source === 'object' ? source : {}
 	return {
 		animations: base.animations !== false,
-		backgroundThrottle: base.backgroundThrottle !== false,
 		duringStream: base.duringStream !== false,
 		follow: base.follow !== false,
 		skip: readTier(base, 'skip'),

@@ -10,7 +10,6 @@ const { installAnimations } = require('./animate.js')
 const { LAYOUT_PROPERTIES, PAINT_PROPERTIES, classify, coarsen, planSheets, planSweep, readAnimations, readKeyframes } = require('./animations.js')
 const { VERSION, cloneConfig, getConfig, loadConfig, onConfig } = require('./config.js')
 const { createFollow } = require('./follow.js')
-const { createKeepAwake } = require('./keepawake.js')
 const { CONTAINMENT_CSS, createRecycler } = require('./recycle.js')
 const { mainSessions, sliceHistory } = require('./release.js')
 const { SETTINGS_CSS, SettingsSection } = require('./settings.js')
@@ -30,7 +29,6 @@ function apply(ctx) {
 	const animations = installAnimations()
 	const recycler = createRecycler(ctx)
 	const follow = createFollow()
-	const keepAwake = createKeepAwake()
 	const slotIds = () => {
 		try {
 			return ctx?.slots?.entries?.('settings.section')?.map?.((entry) => entry.id) ?? []
@@ -55,7 +53,6 @@ function apply(ctx) {
 		}),
 		restore: () => animations.restore(),
 		config: () => cloneConfig(getConfig()),
-		throttle: () => keepAwake.status(),
 		/** What the aggressive tier sees: the loaded window it would trim. */
 		history: () => {
 			const session = mainSessions(ctx?.sessions)[0]
@@ -77,24 +74,12 @@ function apply(ctx) {
 	}
 	window.__dshUiSmooth = handle
 
-	/**
-	 * The switch reads "throttle me in the background". Off means the page holds
-	 * a media stream open, which is the one thing a page can do to stay out of
-	 * Chromium's throttled set.
-	 */
-	const syncThrottle = () => {
-		if (getConfig().backgroundThrottle === false) keepAwake.start()
-		else keepAwake.stop()
-	}
-
 	onConfig(() => {
 		recycler.restoreAll()
-		syncThrottle()
 	})
 
 	loadConfig().then(() => {
 		recycler.pass()
-		syncThrottle()
 	})
 
 	if (ctx !== undefined && ctx !== null && typeof ctx.slots?.inject === 'function') {
@@ -113,7 +98,6 @@ function apply(ctx) {
 		ctx.effect(() => () => {
 			animations.dispose()
 			follow.dispose()
-			keepAwake.stop()
 			recycler.dispose()
 			const css = document.getElementById(CSS_ID)
 			if (css !== null) css.remove()
