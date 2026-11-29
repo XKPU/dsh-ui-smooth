@@ -78,16 +78,11 @@ function apply(ctx) {
 	window.__dshUiSmooth = handle
 
 	/**
-	 * The switch reads "throttle me in the background". Off means the page keeps
-	 * running there: the host half asks the shell when it is inside one, and the
-	 * page holds an inaudible audio stream open for the case where it is not.
+	 * The switch reads "throttle me in the background". Off means the page holds
+	 * a media stream open, which is the one thing a page can do to stay out of
+	 * Chromium's throttled set.
 	 */
 	const syncThrottle = () => {
-		// "Do not throttle in the background" is a request the page can honour
-		// whatever hosts it: the shell's own escape hatch is out of reach from a
-		// Node-mode host, so the audio stream is the only lever, and a browser
-		// tab wants the same thing. Asking for it twice would only cost an
-		// idle oscillator.
 		if (getConfig().backgroundThrottle === false) keepAwake.start()
 		else keepAwake.stop()
 	}
