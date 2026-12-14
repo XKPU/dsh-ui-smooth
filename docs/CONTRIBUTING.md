@@ -25,7 +25,7 @@
 | 依赖 | 说明 |
 | --- | --- |
 | Node.js | 支持 ESM 与 `node:test`（建议 20 LTS）；本项目无 npm 运行时依赖 |
-| DSH | `>=0.2.0 <=0.2.3`|
+| DSH | `>=0.2.0`|
 
 仓库地址：[https://github.com/XKPU/dsh-ui-smooth](https://github.com/XKPU/dsh-ui-smooth)。
 
